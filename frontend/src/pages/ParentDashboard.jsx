@@ -5,6 +5,7 @@ import { api, getSession } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
+import { toast } from "sonner";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Plus,
@@ -46,6 +47,10 @@ export default function ParentDashboard() {
 
         setChildren(k.data);
         setUnread(n.data.filter((x) => !x.read).length);
+      } catch (error) {
+        if (error?.response?.status !== 401) {
+          toast.error("Unable to load your dashboard. Please try again.");
+        }
       } finally {
         setLoading(false);
       }

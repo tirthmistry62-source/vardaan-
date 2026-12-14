@@ -452,6 +452,9 @@ parentDashboard: {
   dueDate: "Due {{date}}",
   documentsUploaded: "{{count}} document(s) uploaded",
   viewDocuments: "View {{count}} vaccination document(s)",
+  viewDocumentsGeneric: "View vaccination documents",
+  noDocumentsAvailable: "No documents are available for this vaccination.",
+  documentsLoadFailed: "Could not load vaccination documents.",
   viewVaccineInfo: "View info about {{name}}",
 
   status: {
@@ -909,6 +912,9 @@ emailPlaceholder: "अपना ईमेल पता दर्ज करें
   dueDate: "देय {{date}}",
   documentsUploaded: "{{count}} दस्तावेज़ अपलोड किए गए",
   viewDocuments: "{{count}} टीकाकरण दस्तावेज़ देखें",
+  viewDocumentsGeneric: "टीकाकरण दस्तावेज़ देखें",
+  noDocumentsAvailable: "इस टीकाकरण के लिए कोई दस्तावेज़ उपलब्ध नहीं है।",
+  documentsLoadFailed: "टीकाकरण दस्तावेज़ लोड नहीं हो सके।",
   viewVaccineInfo: "{{name}} की जानकारी देखें",
 
   status: {
@@ -1369,6 +1375,9 @@ emailPlaceholder: "तुमचा ईमेल पत्ता प्रवि�
   dueDate: "देय {{date}}",
   documentsUploaded: "{{count}} कागदपत्रे अपलोड केली",
   viewDocuments: "{{count}} लसीकरण कागदपत्रे पहा",
+  viewDocumentsGeneric: "लसीकरणाची कागदपत्रे पहा",
+  noDocumentsAvailable: "या लसीकरणासाठी कोणतीही कागदपत्रे उपलब्ध नाहीत.",
+  documentsLoadFailed: "लसीकरणाची कागदपत्रे लोड करता आली नाहीत.",
   viewVaccineInfo: "{{name}} ची माहिती पहा",
 
   status: {
@@ -1827,6 +1836,9 @@ emailPlaceholder: "તમારું ઇમેઇલ સરનામું દ�
   dueDate: "બાકી {{date}}",
   documentsUploaded: "{{count}} દસ્તાવેજો અપલોડ કરવામાં આવ્યા",
   viewDocuments: "{{count}} રસીકરણ દસ્તાવેજો જુઓ",
+  viewDocumentsGeneric: "રસીકરણના દસ્તાવેજો જુઓ",
+  noDocumentsAvailable: "આ રસીકરણ માટે કોઈ દસ્તાવેજ ઉપલબ્ધ નથી.",
+  documentsLoadFailed: "રસીકરણના દસ્તાવેજો લોડ થઈ શક્યા નથી.",
   viewVaccineInfo: "{{name}} વિશેની માહિતી જુઓ",
 
   status: {

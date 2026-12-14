@@ -84,6 +84,10 @@ export default function DoctorChildRecord() {
     try {
       const { data } = await api.get(`/children/${id}`);
       setChild(data);
+    } catch (error) {
+      if (error?.response?.status !== 401) {
+        toast.error("Unable to load this child record. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
@@ -447,6 +451,8 @@ export default function DoctorChildRecord() {
               <VaccineList
                 items={dueItems}
                 selected={selected}
+                accessCode={accessCode}
+                accessVerified={accessVerified}
                 onToggle={toggle}
                 onInfo={setInfoVaccine}
                 emptyText={t("doctorChildRecord.noDueVaccines")}
@@ -465,6 +471,8 @@ export default function DoctorChildRecord() {
               <VaccineList
                 items={completedItems}
                 selected={selected}
+                accessCode={accessCode}
+                accessVerified={accessVerified}
                 onToggle={toggle}
                 onInfo={setInfoVaccine}
                 emptyText={t(
@@ -481,6 +489,8 @@ export default function DoctorChildRecord() {
               <VaccineList
                 items={items}
                 selected={selected}
+                accessCode={accessCode}
+                accessVerified={accessVerified}
                 onToggle={toggle}
                 onInfo={setInfoVaccine}
                 emptyText={t("doctorChildRecord.noSchedule")}
@@ -633,6 +643,8 @@ export default function DoctorChildRecord() {
 function VaccineList({
   items,
   selected,
+  accessCode,
+  accessVerified,
   onToggle,
   onInfo,
   emptyText,
@@ -646,18 +658,24 @@ function VaccineList({
   const [showDocumentViewer, setShowDocumentViewer] = useState(false);
 
   const handleViewDocuments = async (v) => {
-    if (!v.record?.id) return;
+    if (!accessVerified || !v.record?.id) return;
 
     try {
       const { data } = await api.get(
-        `/vaccinations/${v.record.id}/documents`
+        `/vaccinations/${v.record.id}/documents`,
+        { headers: { "X-Parent-Access-Code": accessCode } }
       );
 
+      if (data.length === 0) {
+        toast.info(t("doctorChildRecord.noDocumentsAvailable"));
+        return;
+      }
       setDocumentsForViewing(data);
       setSelectedVaccineForDocuments(v);
       setShowDocumentViewer(true);
     } catch (err) {
       console.error("Failed to load documents:", err);
+      toast.error(t("doctorChildRecord.documentsLoadFailed"));
     }
   };
 
@@ -690,9 +708,6 @@ function VaccineList({
                   date: v.dueDate.toLocaleDateString("en-IN"),
                 });
 
-          const documentCount =
-            v.record?.documents?.length || 0;
-
           return (
             <div
               key={v.code}
@@ -703,27 +718,15 @@ function VaccineList({
                   : ""
               }`}
             >
-              {v.record && documentCount > 0 && (
+              {v.record && accessVerified && (
                 <button
                   type="button"
                   onClick={() => handleViewDocuments(v)}
                   className="absolute bottom-2 left-2 w-8 h-8 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold grid place-items-center shadow-sm z-10 transition-all"
-                  title={t(
-                    "doctorChildRecord.documentsUploaded",
-                    { count: documentCount }
-                  )}
-                  aria-label={t(
-                    "doctorChildRecord.viewDocuments",
-                    { count: documentCount }
-                  )}
+                  title={t("doctorChildRecord.viewDocumentsGeneric")}
+                  aria-label={t("doctorChildRecord.viewDocumentsGeneric")}
                 >
                   📄
-
-                  {documentCount > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-white text-teal-600 text-[10px] font-bold rounded-full w-5 h-5 grid place-items-center">
-                      {documentCount}
-                    </span>
-                  )}
                 </button>
               )}
 

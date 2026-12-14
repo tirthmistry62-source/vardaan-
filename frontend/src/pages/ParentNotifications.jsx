@@ -4,6 +4,7 @@ import AppShell from "@/components/AppShell";
 import { api } from "@/lib/api";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Bell, Syringe } from "lucide-react";
+import { toast } from "sonner";
 
 export default function ParentNotifications() {
   const { t, i18n } = useTranslation();
@@ -40,6 +41,10 @@ export default function ParentNotifications() {
               )
             )
         );
+      } catch (error) {
+        if (error?.response?.status !== 401) {
+          toast.error("Unable to load notifications. Please try again.");
+        }
       } finally {
         setLoading(false);
       }

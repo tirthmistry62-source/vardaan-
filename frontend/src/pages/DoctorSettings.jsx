@@ -51,18 +51,20 @@ export default function DoctorSettings() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await api.get("/doctor/me");
-
-      setMe(data);
-
-
-
-      setForm({
-        doctor_name: data.doctor_name || "",
-        phone: data.phone || "",
-        clinic_name: data.clinic_name || "",
-        clinic_address: data.clinic_address || "",
-      });
+      try {
+        const { data } = await api.get("/doctor/me");
+        setMe(data);
+        setForm({
+          doctor_name: data.doctor_name || "",
+          phone: data.phone || "",
+          clinic_name: data.clinic_name || "",
+          clinic_address: data.clinic_address || "",
+        });
+      } catch (error) {
+        if (error?.response?.status !== 401) {
+          toast.error("Unable to load account settings. Please try again.");
+        }
+      }
     })();
   }, [i18n]);
 

@@ -60,6 +60,10 @@ export default function EditChild() {
               ? String(data.weight_kg)
               : "",
         });
+      } catch (error) {
+        if (error?.response?.status !== 401) {
+          toast.error("Unable to load this child profile. Please try again.");
+        }
       } finally {
         setLoading(false);
       }

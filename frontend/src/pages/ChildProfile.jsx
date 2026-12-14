@@ -705,7 +705,22 @@ export default function ChildProfile() {
       }
     );
 
-    console.log("Parent vaccination created:", data);
+    if (addVaccineForm.document) {
+      try {
+        const formData = new FormData();
+        formData.append("file", addVaccineForm.document);
+
+        await api.post(
+          `/parent/vaccinations/${data.created.id}/upload-document?document_type=photo`,
+          formData,
+        );
+      } catch (uploadError) {
+        console.error("Vaccination document upload failed:", uploadError);
+        alert(
+          "The vaccination was saved, but the document could not be uploaded. You can add it from the vaccination card."
+        );
+      }
+    }
 
     closeVaccineForm();
 

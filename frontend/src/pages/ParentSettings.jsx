@@ -38,10 +38,16 @@ export default function ParentSettings() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await api.get("/parent/me");
-      setMe(data);
-      setFullName(data.full_name);
-      setPhone(data.phone);
+      try {
+        const { data } = await api.get("/parent/me");
+        setMe(data);
+        setFullName(data.full_name);
+        setPhone(data.phone);
+      } catch (error) {
+        if (error?.response?.status !== 401) {
+          toast.error("Unable to load account settings. Please try again.");
+        }
+      }
     })();
   }, []);
 
